@@ -1,0 +1,122 @@
+
+/* CSS Variables */
+:root {
+  --primary: #6366f1;
+  --background: #eef2ff;
+  --card-bg: #ffffff;
+  --text-color: #1e293b;
+  --spacing: 24px;
+  --card-radius: 16px;
+}
+
+/* Common Styling */
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(
+    135deg,
+    #e0e7ff,
+    #f5f3ff,
+    #dbeafe
+  );
+  color: var(--text-color);
+}
+
+/* Dashboard */
+.dashboard {
+  min-height: 100vh;
+  padding: 40px;
+  text-align: center;
+}
+
+.dashboard h1 {
+  color: var(--primary);
+  font-size: 32px;
+  margin-bottom: 8px;
+}
+
+.dashboard > p {
+  color: #64748b;
+  margin-bottom: 35px;
+}
+
+/* Dashboard Header */
+header nav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 25px;
+  margin-top: 15px;
+  margin-bottom: 35px;
+}
+
+header nav a {
+  text-decoration: none;
+  color: var(--primary);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+header nav a:hover {
+  color: #4338ca;
+}
+
+/* Student Grid */
+.student-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--spacing);
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Student Card */
+.student-card {
+  background: var(--card-bg);
+  padding: 25px;
+  border-radius: var(--card-radius);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.student-card:hover {
+  transform: translateY(-5px);
+}
+
+/* Student Image */
+.student-card img {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+  margin: 0 auto 12px;
+}
+
+.student-card h2 {
+  color: var(--primary);
+  font-size: 21px;
+}
+
+.student-card p {
+  color: #64748b;
+  font-size: 14px;
+  margin: 8px 0;
+}
+
+/* Responsive Design */
+@media (max-width: 480px) {
+  .student-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .dashboard {
+    padding: 20px;
+  }
+}
