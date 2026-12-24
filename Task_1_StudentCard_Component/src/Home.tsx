@@ -1,39 +1,46 @@
+import { useContext, useEffect } from "react";
+import { StudentContext } from "./StudentContext";
 import StudentCard from "./StudentCard";
 import DashboardHeader from "./DashboardHeader";
 import SearchBar from "./SearchBar";
 import SortControls from "./SortControls";
-import type { Student } from "./App";
+import AddStudentForm from "./AddStudentForm";
 
-interface homeProps {
-    students: Student[],
-    loading: boolean,
-    query: string,
-    setQuery: (value: string) => void,
-    setSortBy: (value: string) => void,
-    favorites: string[],
-    changeFavorite: (id: string, value: boolean) => void
-}
+export default function Home() {
 
-export default function Home({
-    students, loading, query, setQuery,
-    setSortBy, favorites, changeFavorite
-}: homeProps) {
+    const { students, loading, query, sortBy } =
+        useContext(StudentContext);
+
+    let filteredStudents = students.filter((student) =>
+        student.name.toLowerCase().includes(query.toLowerCase()) ||
+        student.major.toLowerCase().includes(query.toLowerCase())
+    );
+
+    if (sortBy === "name") {
+        filteredStudents.sort((a, b) =>
+            a.name.localeCompare(b.name)
+        );
+    }
+    else if (sortBy === "cgpa") {
+        filteredStudents.sort((a, b) => b.cgpa - a.cgpa);
+    }
+
+    useEffect(() => {
+        document.title =
+            "Dashboard — " + filteredStudents.length + " Students";
+
+    }, [filteredStudents.length]);
 
     return (
         <div className="dashboard">
 
-            <DashboardHeader
-                favoriteCount={favorites.length}
-            />
+            <DashboardHeader />
 
             <div className="dashboard-controls">
 
-                <SearchBar
-                    query={query}
-                    setQuery={setQuery}
-                />
+                <SearchBar />
 
-                <SortControls setSortBy={setSortBy} />
+                <SortControls />
 
             </div>
 
@@ -44,17 +51,19 @@ export default function Home({
                 </>
             ) : (
                 <>
+                    <AddStudentForm />
+
                     <p className="student-total">
-                        Total Students: {students.length}
+                        Total Students: {filteredStudents.length}
                     </p>
 
-                    {students.length === 0 && (
+                    {filteredStudents.length === 0 && (
                         <p>No Students Found</p>
                     )}
 
                     <div className="student-grid">
 
-                        {students.map((student) => (
+                        {filteredStudents.map((student) => (
                             <StudentCard
                                 key={student.id}
                                 name={student.name}
@@ -62,8 +71,8 @@ export default function Home({
                                 avatar={student.avatar}
                                 cgpa={student.cgpa}
                                 major={student.major}
-                                favorite={favorites.includes(student.id)}
-                                changeFavorite={changeFavorite}
+                                courses={student.courses}
+                                credits={student.credits}
                             />
                         ))}
 

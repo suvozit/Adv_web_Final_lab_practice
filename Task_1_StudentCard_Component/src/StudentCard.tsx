@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useContext } from "react";
+import { StudentContext } from "./StudentContext";
 import CourseTag from "./CourseTag";
 import StatBadge from "./StatBadge";
 import PropTypes from "prop-types";
@@ -9,49 +10,98 @@ interface studentProps {
     avatar: string,
     cgpa: number,
     major: string,
-    favorite: boolean,
-    changeFavorite: (id: string, value: boolean) => void
+    courses: string[],
+    credits: number
 }
 
 export default function StudentCard({
-    name, id, avatar, cgpa, major,
-    favorite, changeFavorite
+    name, id, avatar, cgpa, major, courses, credits
 }: studentProps) {
 
-    let [isFavorite, setIsFavorite] = useState<boolean>(favorite);
+    const { favorites, toggleFavorite, removeStudent } =
+        useContext(StudentContext);
 
-    function toggleFavorite() {
-        setIsFavorite(!isFavorite);
-        changeFavorite(id, !isFavorite);
-    }
+    const isFavorite = favorites.includes(id);
+
+    const colors = ["#2563EB", "#059669", "#D97706"];
 
     return (
         <div className="student-card">
 
-            <img src={avatar} alt={name} />
+            {avatar ? (
+                <img src={avatar} alt={name} />
+            ) : (
+                <div className="avatar-placeholder">
+                    {name.charAt(0).toUpperCase()}
+                </div>
+            )}
 
             <h2>{name}</h2>
 
             <p>Student ID: {id}</p>
 
             <StatBadge label="CGPA: " value={cgpa} />
-            <StatBadge label="Credits: " value={90} />
+
+            <StatBadge label="Credits: " value={credits} />
 
             <p>Major: {major}</p>
 
             <h3>Enrolled Courses</h3>
 
-            <CourseTag courseName="React" color="#2563EB" />
-            <CourseTag courseName="Python" color="#059669" />
-            <CourseTag courseName="Database" color="#D97706" />
+            {courses.map((course, index) => (
+                <CourseTag
+                    key={index}
+                    courseName={course}
+                    color={colors[index % 3]}
+                />
+            ))}
 
             <div>
+
+                {/* Favorite Button */}
+
                 <button
-                    onClick={toggleFavorite}
-                    style={{ color: isFavorite ? "red" : "gray" }}
+                    onClick={() => toggleFavorite(id)}
+                    aria-pressed={isFavorite}
+                    style={{
+                        backgroundColor: isFavorite
+                            ? "#db2777"
+                            : "#eef2ff",
+
+                        color: isFavorite
+                            ? "white"
+                            : "#4338ca",
+
+                        border: "none",
+                        padding: "10px 18px",
+                        borderRadius: "25px",
+                        cursor: "pointer",
+                        fontWeight: "bold",
+                        transition: "0.3s"
+                    }}
                 >
-                    {isFavorite ? "♥ Favorite" : "♡ Favorite"}
+                    {isFavorite ? "♥ Favorited" : "♡ Favorite"}
                 </button>
+
+                {/* Remove Student Button */}
+
+                <button
+                    className="remove-button"
+                    onClick={() => removeStudent(id)}
+                    style={{
+                        backgroundColor: "#dc2626",
+                        color: "white",
+                        border: "none",
+                        padding: "10px 18px",
+                        borderRadius: "25px",
+                        marginLeft: "10px",
+                        cursor: "pointer",
+                        fontWeight: "bold"
+                    }}
+                >
+                    Remove Student
+                </button>
+
             </div>
 
         </div>
@@ -64,6 +114,6 @@ StudentCard.propTypes = {
     avatar: PropTypes.string.isRequired,
     cgpa: PropTypes.number.isRequired,
     major: PropTypes.string.isRequired,
-    favorite: PropTypes.bool.isRequired,
-    changeFavorite: PropTypes.func.isRequired
+    courses: PropTypes.arrayOf(PropTypes.string).isRequired,
+    credits: PropTypes.number.isRequired
 };

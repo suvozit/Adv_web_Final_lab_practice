@@ -1,18 +1,20 @@
-interface searchProps {
-    query: string,
-    setQuery: (value: string) => void
-}
+import { useContext } from "react";
+import { StudentContext } from "./StudentContext";
 
-export default function SearchBar({ query, setQuery }: searchProps) {
+export default function SearchBar() {
+
+    const { query, setQuery } = useContext(StudentContext);
 
     return (
         <div>
+
             <input
                 type="text"
                 placeholder="Search by name or major"
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
             />
+
         </div>
     );
 }

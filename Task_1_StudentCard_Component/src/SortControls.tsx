@@ -1,11 +1,13 @@
-interface sortProps {
-    setSortBy: (value: string) => void
-}
+import { useContext } from "react";
+import { StudentContext } from "./StudentContext";
 
-export default function SortControls({ setSortBy }: sortProps) {
+export default function SortControls() {
+
+    const { setSortBy } = useContext(StudentContext);
 
     return (
         <div>
+
             <button onClick={() => setSortBy("name")}>
                 Name (A-Z)
             </button>
@@ -17,6 +19,7 @@ export default function SortControls({ setSortBy }: sortProps) {
             <button onClick={() => setSortBy("default")}>
                 Default Order
             </button>
+
         </div>
     );
 }
