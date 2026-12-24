@@ -1,49 +1,76 @@
-
-import myPic from "./assets/cvpic.jpeg";
 import StudentCard from "./StudentCard";
 import DashboardHeader from "./DashboardHeader";
+import SearchBar from "./SearchBar";
+import SortControls from "./SortControls";
+import type { Student } from "./App";
 
-export default function Home() {
+interface homeProps {
+    students: Student[],
+    loading: boolean,
+    query: string,
+    setQuery: (value: string) => void,
+    setSortBy: (value: string) => void,
+    favorites: string[],
+    changeFavorite: (id: string, value: boolean) => void
+}
+
+export default function Home({
+    students, loading, query, setQuery,
+    setSortBy, favorites, changeFavorite
+}: homeProps) {
+
     return (
         <div className="dashboard">
 
-            <DashboardHeader />
+            <DashboardHeader
+                favoriteCount={favorites.length}
+            />
 
-            <div className="student-grid">
+            <div className="dashboard-controls">
 
-                <StudentCard
-                    name="Suvozit Ghosh"
-                    id="23-55588-3"
-                    avatar={myPic}
-                    cgpa={3.85}
-                    major="Computer Science"
+                <SearchBar
+                    query={query}
+                    setQuery={setQuery}
                 />
 
-                <StudentCard
-                    name="Akash"
-                    id="23-53553-3"
-                    avatar="https://i.pravatar.cc/150?img=13"
-                    cgpa={3.90}
-                    major="Software Engineering"
-                />
-
-                <StudentCard
-                    name="Anik"
-                    id="23-55004-3"
-                    avatar="https://i.pravatar.cc/150?img=14"
-                    cgpa={3.95}
-                    major="Data Science"
-                />
-
-                <StudentCard
-                    name="Nusrat Jahan"
-                    id="23-55616-3"
-                    avatar="https://i.pravatar.cc/150?img=47"
-                    cgpa={3.80}
-                    major="Computer Science"
-                />
+                <SortControls setSortBy={setSortBy} />
 
             </div>
+
+            {loading ? (
+                <>
+                    <div className="spinner"></div>
+                    <p>Loading Students...</p>
+                </>
+            ) : (
+                <>
+                    <p className="student-total">
+                        Total Students: {students.length}
+                    </p>
+
+                    {students.length === 0 && (
+                        <p>No Students Found</p>
+                    )}
+
+                    <div className="student-grid">
+
+                        {students.map((student) => (
+                            <StudentCard
+                                key={student.id}
+                                name={student.name}
+                                id={student.id}
+                                avatar={student.avatar}
+                                cgpa={student.cgpa}
+                                major={student.major}
+                                favorite={favorites.includes(student.id)}
+                                changeFavorite={changeFavorite}
+                            />
+                        ))}
+
+                    </div>
+                </>
+            )}
+
         </div>
     );
 }
